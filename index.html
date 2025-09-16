@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Website</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background: #9CC07D;
+      color: #333333;
+      font-size: 30px;
+      scroll-behavior: smooth; /* Smooth scrolling */
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: #C7E0B9;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header .logo {
+      font-size: 30px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      font-size: 20px;
+      color: #333;
+      transition: 0.3s;
+    }
+
+    nav ul li a.active {
+      color: purple#718D58;
+      font-weight: bold;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 60px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .content {
+      max-width: 50%;
+    }
+
+    .content h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .content p {
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .content button {
+      padding: 12px 25px;
+      margin-right: 15px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+
+    .btn-primary {
+      background: #445733;
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #445733;
+      color: #445733;
+    }
+
+    .image img {
+      width: 350px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">All About Rhoan</div>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#favorites">Favorites</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home">
+    <div class="content">
+      <h1>Hi, I'm <span style="color:green;">Rhoan Kailyn</span></h1>
+      <h3>From 11-STEM</h3>
+      <p>Hi! I’m Rhoan Kailyn G. Quintana, and this is my personal website where I share a little about myself. Here, you’ll get to know more about my background, the things I enjoy, and some of my hobbies and interests. I created this site as a way to express who I am. Feel free to explore and learn more about me!</p>
+      <button class="btn-primary">Profile</button>
+      <button class="btn-outline">Favorites</button>
+    </div>
+    <div class="image">
+      <img src="my_picture.jpeg" alt="Me">
+    </div>
+  </section>
+
+  <!-- Profile Section -->
+  <section id="profile">
+    <div class="content">
+      <h1>About Me</h1>
+      <p><strong>Name:</strong> Rhoan Kailyn G. Quintana</p>
+            <p><strong>Age:</strong> 16 years old</p>
+            <p><strong>Address:</strong> Elysian Home Bahay Pare, Meycauayan, Bulacan</p>
+            <p><strong>Motto in life:</strong>"Live your life without comparing it to others"</p>
+    </div>
+    <div class="image">
+      <img src="ako.jpg" alt="Profile Picture">
+    </div>
+  </section>
+
+  <!-- Favorites Section -->
+  <section id="favorites">
+    <div class="content">
+      <h1>My Favorites</h1>
+       <p><strong> 🎬MOVIES📽️</strong></p>
+        <p>•Birds of Prey </p>
+        <p>•wild robot</p>
+        <p><strong>🥨SNACKS🍟</strong></P>
+        <p>•Loaded</p>
+        <p>•Piatos</p>
+        <p>•anything with chocolate</p>
+        
+    </div>
+    <div class="image">
+      <img src="meme.jpg" alt="Favorites">
+    </div>
+  </section>
+
+  <script>
+    // Highlight active menu on scroll
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav ul li a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        if (scrollY >= sectionTop) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if (link.getAttribute("href") === "#" + current) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
